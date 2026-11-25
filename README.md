@@ -41,8 +41,9 @@ ulabase login
 ulabase setup --srv <srvId>
 ```
 
-The last step writes the service URL into `src/environments/environment.ts` (`apiUrl`), so the app talks to it
-when you start it. Commit that file when you publish your app.
+The last step writes the service URL into `.env.development` (`VITE_API_URL`), the file `npm run dev`
+reads, so the app talks to it when you start it. The production build reads `.env.production`: put the
+URL of your production service there. Commit both files when you publish your app.
 
 `ulabase login` asks for a **personal access token**: in [ulabase.com](https://ulabase.com), open
 your profile, then Tokens, and create one. It carries the `cli` role, so it configures services and
