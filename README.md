@@ -155,6 +155,18 @@ Three things change, and nothing else:
 | What is on the catalogue | the `catalog` collection, in the console |
 | What the service must have | `ulabase.setup.ts` — run `ulabase setup` after editing |
 
+### With a coding agent
+
+Add the Ulabase documentation to your coding agent as an MCP server. The agent reads it while it
+changes the app, so the code it writes uses the real Ulabase API. In Claude Code:
+
+```bash
+claude mcp add --transport http ulabase-docs https://d0c5a1.ulabase.app/mcp
+```
+
+Cursor reads it from `.cursor/mcp.json`, VS Code from `.vscode/mcp.json`. Any other agent takes the
+address `https://d0c5a1.ulabase.app/mcp` as an MCP server over HTTP. It needs no account and no key.
+
 ## Something not working?
 
 **The shop is empty.** The catalogue has no products with `purchasable: true`. Run
